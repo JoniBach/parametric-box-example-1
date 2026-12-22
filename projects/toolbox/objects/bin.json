@@ -1,0 +1,19 @@
+{
+  "$schema": "https://jonibach.github.io/rulecad/schemas/object.schema.json",
+  "name": "bin",
+  "title": "Toolbox bin",
+  "version": "0.1.0",
+  "uses": ["printer", "toolbox/base"],
+  "orientation": "Open side up on the bed. Straight walls, no supports.",
+  "variables": {
+    "cols": { "value": 3, "unit": "", "rule": "How many bins stand side by side in the base", "label": "Bins across", "show": true },
+    "clear": { "value": "printer.slide_gap", "unit": "mm", "rule": "Gap round each bin so it lifts out freely: the printer's sliding gap", "interface": true },
+    "width": { "value": "(base.width - base.wall * 2 - clear * (cols + 1)) / cols", "unit": "mm", "rule": "The base's inside width shared between the bins, a gap either side of each", "label": "Width", "show": true, "interface": true },
+    "depth": { "value": "base.depth - base.wall * 2 - clear * 2", "unit": "mm", "rule": "The base's inside depth, less a gap front and back", "label": "Depth", "show": true, "interface": true },
+    "height": { "value": "base.height - base.floor - clear", "unit": "mm", "rule": "From the base's floor to a gap under the lid", "label": "Height", "show": true, "interface": true },
+    "wall": { "value": "printer.line * 2", "unit": "mm", "rule": "Two print lines: the thinnest wall the printer's rules allow" },
+    "floor": { "value": "printer.layer * 5", "unit": "mm", "rule": "Five layers" },
+    "corner_r": { "value": "base.corner_r - base.wall", "unit": "mm", "rule": "Rounded as the base's inside corners" },
+    "chamfer": { "value": "printer.chamfer", "unit": "mm", "rule": "Bottom edges are chamfered, not rounded" }
+  }
+}

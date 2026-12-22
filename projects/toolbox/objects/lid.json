@@ -1,0 +1,14 @@
+{
+  "$schema": "https://jonibach.github.io/rulecad/schemas/object.schema.json",
+  "name": "lid",
+  "title": "Toolbox lid",
+  "version": "0.1.0",
+  "uses": ["printer", "toolbox/base"],
+  "orientation": "Top face down on the bed, knuckles up: the lid as it lies when opened flat behind the box. The knuckles' holes are teardrops, so it prints without supports.",
+  "anchors": {
+    "hinge": { "at": [0, 0, "base.knuckle_r"], "axis": [1, 0, 0] }
+  },
+  "variables": {
+    "chamfer": { "value": "printer.chamfer", "unit": "mm", "rule": "The top face's edge is chamfered: it is the bottom edge on the bed" }
+  }
+}

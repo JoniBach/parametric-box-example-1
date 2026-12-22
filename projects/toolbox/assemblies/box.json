@@ -1,0 +1,92 @@
+{
+  "$schema": "https://jonibach.github.io/rulecad/schemas/assembly.schema.json",
+  "title": "Toolbox: base, hinged lid and three bins",
+  "kind": "fit",
+  "uses": ["printer"],
+  "items": [
+    {
+      "id": "base",
+      "object": "base"
+    },
+    {
+      "id": "lid",
+      "object": "lid"
+    },
+    {
+      "id": "bin1",
+      "object": "bin",
+      "at": ["-(bin1.width + bin1.clear)", 0, "base.floor"]
+    },
+    {
+      "id": "bin2",
+      "object": "bin",
+      "at": [0, 0, "base.floor"]
+    },
+    {
+      "id": "bin3",
+      "object": "bin",
+      "at": ["bin2.width + bin2.clear", 0, "base.floor"]
+    }
+  ],
+  "joints": [
+    {
+      "id": "hinge",
+      "type": "revolute",
+      "parent": "base.hinge",
+      "child": "lid.hinge",
+      "label": "Lid",
+      "min": 70,
+      "max": 180
+    }
+  ],
+  "poses": {
+    "shut": {
+      "hinge": 180
+    },
+    "open": {
+      "hinge": 70
+    }
+  },
+  "fits": [
+    {
+      "a": "lid",
+      "b": "base",
+      "min": 0,
+      "max": "printer.fit",
+      "poses": ["shut"],
+      "note": "Shut, the lid sits on the base's rim"
+    },
+    {
+      "a": "bin2",
+      "b": "base",
+      "min": 0,
+      "max": "printer.fit",
+      "note": "A bin stands on the base's floor"
+    },
+    {
+      "a": "bin1",
+      "b": "bin2",
+      "min": "printer.fit",
+      "max": "printer.slide_gap",
+      "note": "Bins lift out past each other"
+    },
+    {
+      "a": "bin2",
+      "b": "lid",
+      "min": "printer.fit",
+      "max": "printer.slide_gap",
+      "poses": ["shut"],
+      "note": "The shut lid clears the bins, and keeps them from tipping out"
+    }
+  ],
+  "fasten": [
+    {
+      "screw": "M3 button",
+      "through": ["base", "lid"],
+      "into": "base",
+      "at": ["base.pin_l", "base.pin_r"],
+      "nut": "hex",
+      "note": "Each hinge pin: a screw through the yoke, its nut held in the inner lug; the lid turns on its shank"
+    }
+  ]
+}
