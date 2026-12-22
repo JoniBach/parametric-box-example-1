@@ -1,0 +1,13 @@
+{
+  "$schema": "https://jonibach.github.io/rulecad/schemas/project.schema.json",
+  "name": "toolbox",
+  "title": "Parametric toolbox",
+  "description": "A hinged box with removable bins, pinned with screws from the M3/M4/M5 assortment.",
+  "material": "PETG",
+  "printer": "x1c",
+  "objects": [
+    "base",
+    "lid",
+    "bin"
+  ]
+}

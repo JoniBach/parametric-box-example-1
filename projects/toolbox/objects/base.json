@@ -1,0 +1,33 @@
+{
+  "$schema": "https://jonibach.github.io/rulecad/schemas/object.schema.json",
+  "name": "base",
+  "title": "Toolbox base",
+  "version": "0.1.0",
+  "uses": ["printer"],
+  "orientation": "Open side up on the bed. The hinge lugs on the back wall stand on gussets no steeper than the printer's overhang, and their screw holes are teardrops, so it prints without supports.",
+  "anchors": {
+    "hinge": { "at": [0, "hinge_y", "hinge_z"], "axis": [1, 0, 0] },
+    "pin_l": { "at": ["-pin_x", "hinge_y", "hinge_z"], "axis": [1, 0, 0] },
+    "pin_r": { "at": ["pin_x", "hinge_y", "hinge_z"], "axis": [-1, 0, 0] }
+  },
+  "variables": {
+    "width": { "value": 130, "unit": "mm", "rule": "Outside width: room for three bins of small hardware", "label": "Width", "show": true, "interface": true, "tweak": { "min": 90, "max": 240 } },
+    "depth": { "value": 90, "unit": "mm", "rule": "Outside depth, front to back", "label": "Depth", "show": true, "interface": true, "tweak": { "min": 50, "max": 200 } },
+    "height": { "value": "printer.layer * 200", "unit": "mm", "rule": "Outside height to the rim: a whole number of layers", "label": "Height", "show": true, "interface": true },
+    "wall": { "value": "printer.line * 4", "unit": "mm", "rule": "Four print lines: stiff, and no gaps between lines", "interface": true },
+    "floor": { "value": "printer.layer * 8", "unit": "mm", "rule": "Eight layers", "interface": true },
+    "corner_r": { "value": "wall * 2", "unit": "mm", "rule": "Upright corners rounded to twice the wall, so the inside corner is rounded by one wall", "interface": true },
+    "chamfer": { "value": "printer.chamfer", "unit": "mm", "rule": "Bottom edges are chamfered, not rounded" },
+    "segments": { "value": 48, "unit": "", "rule": "Facets round a full circle: fine enough that a knuckle turns smoothly" },
+    "lid_thick": { "value": "printer.layer * 12", "unit": "mm", "rule": "The lid's thickness, twelve layers: kept here because the hinge height follows from it", "interface": true },
+    "knuckle_r": { "value": "printer.line * 12", "unit": "mm", "rule": "Hinge knuckle radius: twelve lines, which leaves four lines of plastic round an M3 nut's corners", "interface": true },
+    "hinge_gap": { "value": "printer.fit", "unit": "mm", "rule": "Gap between knuckles, and between the lid's knuckle and the back wall: the printer's fit clearance", "interface": true },
+    "hinge_x": { "value": "width / 4", "unit": "mm", "rule": "Each hinge a quarter of the width out from the middle", "interface": true },
+    "lid_knuckle": { "value": "printer.line * 20", "unit": "mm", "rule": "Length of the lid's knuckle along the pin: twenty lines", "interface": true },
+    "lug_head": { "value": "printer.line * 10", "unit": "mm", "rule": "Length of the base lug under the screw's head: ten lines" },
+    "lug_nut": { "value": "printer.line * 14", "unit": "mm", "rule": "Length of the base lug that holds the nut: fourteen lines, the nut's pocket and a wall behind it" },
+    "hinge_y": { "value": "depth / 2 + knuckle_r + hinge_gap", "unit": "mm", "rule": "Hinge axis behind the back wall: a knuckle's radius and the hinge gap", "interface": true },
+    "hinge_z": { "value": "height + lid_thick - knuckle_r", "unit": "mm", "rule": "Hinge axis height: the knuckle's top is level with the lid's top", "interface": true },
+    "pin_x": { "value": "hinge_x + lid_knuckle / 2 + hinge_gap + lug_head", "unit": "mm", "rule": "Where each pin's head seats: the outer face of the outer lug" }
+  }
+}
